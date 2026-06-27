@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion, useInView, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
+import { motion, useInView, AnimatePresence } from "framer-motion";
 import ScrollCanvas from "@/components/ScrollCanvas";
 
 // ── Reveal helper ─────────────────────────────────────────────────
@@ -79,12 +79,7 @@ export default function Home() {
   const [form, setForm] = useState<FormData>({ name: "", email: "", phone: "", qty: 1, notes: "" });
   const [errors, setErrors] = useState<Partial<FormData>>({});
   const [status, setStatus] = useState<FormStatus>("idle");
-  const [isScrolled, setIsScrolled] = useState(false);
 
-  const { scrollY } = useScroll();
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    setIsScrolled(latest > 60);
-  });
 
   const validate = (): boolean => {
     const e: Partial<FormData> = {};
@@ -124,17 +119,14 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-[#050505]" style={{ fontFamily: "Inter, system-ui, sans-serif" }}>
 
-      {/* ── 1. FULL WIDTH HEADER (Static Top) ─────────────────────── */}
+      {/* ── CONSTANT TRANSPARENT HEADER (Full Width, Jitter-Free) ── */}
       <nav
         className="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 md:px-12 py-5
-                   border-b border-transparent transition-all duration-300 pointer-events-auto"
+                   border-b border-white/[0.04] pointer-events-auto"
         style={{
-          background: "transparent",
-          backdropFilter: "none",
-          WebkitBackdropFilter: "none",
-          opacity: isScrolled ? 0 : 1,
-          transform: isScrolled ? "translateY(-10px)" : "translateY(0px)",
-          pointerEvents: isScrolled ? "none" : "auto"
+          background: "rgba(5,5,5,0.25)",
+          backdropFilter: "blur(12px)",
+          WebkitBackdropFilter: "blur(12px)"
         }}
       >
         <a href="#" className="text-sm md:text-base font-black tracking-[0.2em] text-white select-none">
@@ -158,47 +150,6 @@ export default function Home() {
           Order Now
         </a>
       </nav>
-
-      {/* ── 2. FLOATING CAPSULE NAVBAR (Slides Down on Scroll) ─────── */}
-      <AnimatePresence>
-        {isScrolled && (
-          <motion.nav
-            initial={{ y: -80, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: -80, opacity: 0 }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed top-4 left-0 right-0 mx-auto w-[92%] max-w-4xl z-50 flex items-center justify-between
-                       rounded-full border border-white/[0.08] px-8 py-3 shadow-[0_16px_40px_rgba(0,0,0,0.6),inset 0 1px 1px rgba(255,255,255,0.05)]"
-            style={{
-              background: "rgba(10,10,10,0.72)",
-              backdropFilter: "blur(24px)",
-              WebkitBackdropFilter: "blur(24px)"
-            }}
-          >
-            <a href="#" className="text-sm md:text-base font-black tracking-[0.2em] text-white select-none hover:opacity-85 transition-opacity">
-              MATCHA<span className="text-[#7db648]">.</span>
-            </a>
-
-            <div className="hidden md:flex items-center gap-8">
-              {[["THE CRAFT","#craft"],["ORIGINS","#origins"],["VOICES","#voices"],["ORDER","#checkout"]].map(([label, href]) => (
-                <a key={label} href={href}
-                  className="relative text-[9px] tracking-[0.25em] text-white/50 uppercase font-medium
-                             hover:text-white transition-colors duration-300 group">
-                  {label}
-                  <span className="absolute -bottom-0.5 left-0 w-0 h-[1px] bg-[#7db648] group-hover:w-full transition-all duration-300" />
-                </a>
-              ))}
-            </div>
-
-            <motion.a href="#checkout"
-              whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}
-              className="text-[9px] px-4 py-2 uppercase font-bold tracking-[0.2em] rounded-full border border-[#7db648]/80 bg-[#7db648]/10 text-[#7db648] hover:bg-[#7db648] hover:text-black transition-all duration-300"
-            >
-              Order Now
-            </motion.a>
-          </motion.nav>
-        )}
-      </AnimatePresence>
 
       {/* ── CANVAS HERO ──────────────────────────────────────────── */}
       <ScrollCanvas />
