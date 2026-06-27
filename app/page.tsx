@@ -127,11 +127,11 @@ export default function Home() {
       {/* ── 1. FULL WIDTH HEADER (Static Top) ─────────────────────── */}
       <nav
         className="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 md:px-12 py-5
-                   border-b border-white/[0.06] transition-all duration-300 pointer-events-auto"
+                   border-b border-transparent transition-all duration-300 pointer-events-auto"
         style={{
-          background: "rgba(5,5,5,0.8)",
-          backdropFilter: "blur(20px)",
-          WebkitBackdropFilter: "blur(20px)",
+          background: "transparent",
+          backdropFilter: "none",
+          WebkitBackdropFilter: "none",
           opacity: isScrolled ? 0 : 1,
           transform: isScrolled ? "translateY(-10px)" : "translateY(0px)",
           pointerEvents: isScrolled ? "none" : "auto"
